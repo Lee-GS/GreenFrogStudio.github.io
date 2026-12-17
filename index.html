@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>청개구리 스튜디오</title>
+<style>
+  :root {
+    --bg: #0b0d12;
+    --panel: #12151d;
+    --border: rgba(255,255,255,0.08);
+    --fg: #f5f7fb;
+    --muted: #9aa3b2;
+    --accent: #6ea8ff;
+    --accent2: #8b5cf6;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f4f6fb;
+      --panel: #ffffff;
+      --border: rgba(15,23,42,0.08);
+      --fg: #0f172a;
+      --muted: #64748b;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", sans-serif;
+    color: var(--fg);
+    background:
+      radial-gradient(900px 500px at 10% -10%, rgba(110,168,255,0.18), transparent 60%),
+      radial-gradient(700px 400px at 100% 0%, rgba(139,92,246,0.16), transparent 60%),
+      var(--bg);
+    min-height: 100vh;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 72px 24px 56px; }
+
+  .hero { display: flex; align-items: center; gap: 20px; margin-bottom: 40px; }
+  .logo {
+    width: 64px; height: 64px; border-radius: 18px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    display: grid; place-items: center;
+    color: #fff; font-weight: 800; font-size: 26px; letter-spacing: -0.5px;
+    box-shadow: 0 10px 30px rgba(110,168,255,0.35);
+    flex: none;
+  }
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin: 0 0 6px; }
+  h1 { font-size: 32px; line-height: 1.2; margin: 0; letter-spacing: -0.02em; }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px 24px;
+  }
+  .card.wide { grid-column: 1 / -1; }
+  .card h2 {
+    font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--muted); margin: 0 0 14px;
+  }
+  .row { display: flex; flex-direction: column; gap: 2px; padding: 10px 0; border-top: 1px solid var(--border); }
+  .row:first-of-type { border-top: 0; padding-top: 0; }
+  .label { font-size: 12px; color: var(--muted); }
+  .value { font-size: 16px; font-weight: 500; word-break: keep-all; }
+  .value.mono { font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+
+  footer { margin-top: 32px; font-size: 12px; color: var(--muted); text-align: center; }
+
+  @media (max-width: 640px) {
+    .wrap { padding: 48px 18px 40px; }
+    h1 { font-size: 26px; }
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="logo" aria-hidden="true">청</div>
+    <div>
+      <p class="eyebrow">Company Information</p>
+      <h1>청개구리 스튜디오</h1>
+    </div>
+  </header>
+
+  <div class="grid">
+    <section class="card">
+      <h2>사업자 정보</h2>
+      <div class="row">
+        <span class="label">상호</span>
+        <span class="value">청개구리 스튜디오</span>
+      </div>
+      <div class="row">
+        <span class="label">대표자</span>
+        <span class="value">이경수</span>
+      </div>
+      <div class="row">
+        <span class="label">사업자등록번호</span>
+        <span class="value mono">414-16-02741</span>
+      </div>
+      <div class="row">
+        <span class="label">개업일</span>
+        <span class="value">2026년 12월 17일</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>문의</h2>
+      <div class="row">
+        <span class="label">전화</span>
+        <span class="value mono">010-7227-4831</span>
+      </div>
+      <div class="row">
+        <span class="label">이메일</span>
+        <span class="value">leegs4831@naver.com</span>
+      </div>
+    </section>
+
+    <section class="card wide">
+      <h2>사업장 주소</h2>
+      <div class="value">경기도 안산시 상록구 용하공원로 7 (사동, 푸른마을4단지 주공아파트)</div>
+    </section>
+  </div>
+
+  <footer>© 청개구리 스튜디오. 사업자 정보 확인용 페이지입니다.</footer>
+</div>
+</body>
+</html>
